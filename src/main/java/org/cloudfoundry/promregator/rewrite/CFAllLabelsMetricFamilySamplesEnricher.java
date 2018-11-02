@@ -3,6 +3,19 @@ package org.cloudfoundry.promregator.rewrite;
 import java.util.LinkedList;
 import java.util.List;
 
+/**
+ * A MetricFamilySamplesEnricher which enriches the labels of metrics
+ * by 
+ * - org_name
+ * - space_name
+ * - app_name
+ * - cf_instance_id
+ * 
+ * and
+ * - instance
+ * Usually, this enricher is being used for enriching metrics which have been scraped (and full enrichment is enabled
+ * in configuration).
+ */
 public class CFAllLabelsMetricFamilySamplesEnricher extends AbstractMetricFamilySamplesEnricher {
 	public static final String LABELNAME_ORGNAME = "org_name";
 	public static final String LABELNAME_SPACENAME = "space_name";
